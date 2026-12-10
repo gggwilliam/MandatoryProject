@@ -50,6 +50,8 @@ def propagation(rng: np.random.Generator, inputs: list, f: Callable, n: int) -> 
             parameters.append(rng.poisson(inputs[i][1], size=n))
         elif inputs[i][0] == 'empirical':
             parameters.append(rng.choice(inputs[i][1], size=n))
+        elif inputs[i][0] == 'uniform':
+                parameters.append(rng.uniform(inputs[i][1], inputs[i][2], size=n))
         else:
             raise ValueError(f"Unknown distribution: {inputs[i][0]}")
     return f(*parameters)
