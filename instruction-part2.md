@@ -62,7 +62,7 @@ You are now ready to actually write the code you want to reuse inside your versi
  
 1. **Define uncertain inputs:** for instance two variables, normal and poisson: $X\sim N(\mu_x,\sigma_x)$ and $Y\sim P(\lambda_y)$
 2. **Define a function to propagate the inputs through:** for instance $f(x,y) = x \cdot e^{-y}$
-3. **Draw a lot of random input values:** $(x_1, y_1), (x_2, y_2), \cdots,(x_n,y_n)$
+3. **Draw a lot of random input values:** $(**/__pycache__/x_1, y_1), (x_2, y_2), \cdots,(x_n,y_n)$
 4. **Compute the function for each input:** get the sampled distribution $f_1, f_2, \cdots, f_n$
 
 **What changes** from project to project is **what kinds of inputs** we have and the **specific function $f$** we are computing. Your job is to write a function that takes these as arguments and returns the desired $f$ distribution.
