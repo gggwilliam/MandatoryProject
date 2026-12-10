@@ -1,8 +1,9 @@
 import numpy as np
+from collections.abc import Callable
 
 rng = np.random.default_rng(42)
 
-n = 10000
+#n = 10000
 
 x = rng.normal(0.0, 1.0, size=n)
 y = rng.poisson(1.0, size=n)
@@ -15,20 +16,29 @@ y = rng.poisson(1.0, size=n)
 
 #result = f(x,y) 
 
-inputs = [
+#inputs = [
     ("normal", 0.0, 1.0),
     ("poisson", 1.0), n
 ]
 
-print(inputs[0][1])
+#print(inputs[0][1])
 
-def propgation(x: list, y: int) -> list[float]:
+def propagation(rng, inputs: list, f: callable, n: int) -> list[float]:
     """Docstring"""
+    parameters = []
+    if not len(inputs) == len(inspect.signature(f).parameters):
+        raise TypeError(f"Function takes {inspect.signature(f).parameters} 
+                        but {len(inputs)} was given")
     for i in range(len(inputs)):
-        if x[i][0] == 'constant':
-            param1 = array = np.full(y, x[i][1])
-        if x[i][0] == 'normal':
-            param1 = rng.normal(x[0][1], x[0][2], size=y)
+        if inputs[i][0] == 'constant':
+            parameters.append(np.full(n, inputs[i][1]))
+        elif inputs[i][0] == 'normal':
+            parameters.append(rng.normal(inputs[i][1], inputs[i][2], size=n))
+        elif inputs[i][0] == 'poisson':
+            parameters.append(rng.poisson(inputs[i][1], size=n))
+        elif inputs[i][0] == 'empirical':
+            parameters.append(rng.choice(inputs[i][1], size=n))
+    return f(*parameters)
     
-    if x[0][0] == 'poisson':
+    
 
