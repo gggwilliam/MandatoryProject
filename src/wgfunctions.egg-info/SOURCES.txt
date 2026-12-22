@@ -1,0 +1,7 @@
+pyproject.toml
+wgfunctions/__init__.py
+wgfunctions/propagation.py
+wgfunctions.egg-info/PKG-INFO
+wgfunctions.egg-info/SOURCES.txt
+wgfunctions.egg-info/dependency_links.txt
+wgfunctions.egg-info/top_level.txt

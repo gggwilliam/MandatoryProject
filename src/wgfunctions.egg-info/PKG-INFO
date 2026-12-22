@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: wgfunctions
+Version: 0.1.0
+Summary: Mandatory project for DatF - building a Monte Carlo Uncertainty Propagation Package
+Author-email: William Gerdes <rxh646@alumni.ku.dk>
+Requires-Python: >=3.10
