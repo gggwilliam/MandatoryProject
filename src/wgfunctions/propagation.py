@@ -8,14 +8,16 @@ from wgfunctions.kinds import RandomInput
 def propagation(rng: np.random.Generator, inputs: list[RandomInput], f: Callable, n: int) -> np.ndarray:
     """
     Description: 
-        This function takes a list of distributions as inputs, draws distributons accordingly
-        and computes a function f n times on these distributions. It also takes a random generator
-        for distributions in need of such.
+        This function takes a list of RandomInput objects as inputs, 
+        samples from each of them and computes a function f n times on these distributions. 
+        It also takes a random generator
+        for distributions in need of such. It does so by using pre-defined classes
+        that samples correctly given the type of distribution. 
         
     Args:
         rng (np.random.Generator): random generator for distributions in need of such
-        inputs (list[tuples]): list of distributions to draw from, each element is a tuple of the form
-            ("distribution_name", param1, param2, ...)
+        inputs (list[RandomInput]): list of RandomInput objects, e.g.
+            [Normal(0.0, 1.0), Poisson(1.0)].
         f (callable): function to compute on the drawn distributions
         n (int): number of times to compute f on the drawn distributions
 
@@ -24,15 +26,14 @@ def propagation(rng: np.random.Generator, inputs: list[RandomInput], f: Callable
 
     Raises:
         TypeError: if the number of inputs does not match the number of parameters of f
-        ValueError: if an unknown distribution is provided
         ValueError: if n is not a positive integer
 
     Example:
         >>> def f(x,y):
         >>>     return x*np.exp(-y)
         >>> inputs = [
-        >>>     ("normal", 0.0, 1.0), # X is Normal with mean 0 and sigma 1
-        >>>     ("poisson", 1.0), # Y is Poisson with mean 1]
+        >>>     (Normal(0.0, 1.0), # X is Normal with mean 0 and sigma 1
+        >>>     (Poisson(1.0), # Y is Poisson with mean 1]
         >>> propagation(rng, inputs, f, 5)
         >>> returns [ 0.01517097 -0.38258877  0.03736276  0.94056472 -0.71774573]     
         """
