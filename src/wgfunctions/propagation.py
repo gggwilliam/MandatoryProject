@@ -5,7 +5,7 @@ from wgfunctions.kinds import RandomInput
 
 #rng = np.random.default_rng(42)
 
-def propagation(rng: np.random.Generator, inputs: list, f: Callable, n: int) -> np.ndarray:
+def propagation(rng: np.random.Generator, inputs: list[RandomInput], f: Callable, n: int) -> np.ndarray:
     """
     Description: 
         This function takes a list of distributions as inputs, draws distributons accordingly
@@ -36,26 +36,20 @@ def propagation(rng: np.random.Generator, inputs: list, f: Callable, n: int) -> 
         >>> propagation(rng, inputs, f, 5)
         >>> returns [ 0.01517097 -0.38258877  0.03736276  0.94056472 -0.71774573]     
         """
-    parameters = []
     if not len(inputs) == len(inspect.signature(f).parameters):
         raise TypeError(f"Function takes {len(inspect.signature(f).parameters)} parameters "
                         f"but {len(inputs)} was given")
     if not isinstance(n, int) or n <= 0:
         raise ValueError(f"n must be a positive integer")
-    for i in range(len(inputs)):
-        if inputs[i][0] == 'constant':
-            parameters.append(np.full(n, inputs[i][1]))
-        elif inputs[i][0] == 'normal':
-            parameters.append(rng.normal(inputs[i][1], inputs[i][2], size=n))
-        elif inputs[i][0] == 'poisson':
-            parameters.append(rng.poisson(inputs[i][1], size=n))
-        elif inputs[i][0] == 'empirical':
-            parameters.append(rng.choice(inputs[i][1], size=n))
-        elif inputs[i][0] == 'uniform':
-                parameters.append(rng.uniform(inputs[i][1], inputs[i][2], size=n))
-        else:
-            raise ValueError(f"Unknown distribution: {inputs[i][0]}")
-    return f(*parameters)
+    results = []
+    for i in range(n):
+        parameters = []
+        for input in inputs:
+            parameters.append(input.sample(rng))
+
+        results.append(f(*parameters))
+
+    return np.array(results)
 
 #def f(x,y):
 #    return x*np.exp(-y)
@@ -66,3 +60,17 @@ def propagation(rng: np.random.Generator, inputs: list, f: Callable, n: int) -> 
 #]
 
 #print(propagation(rng, inputs, f, 5))
+
+#for i in range(len(inputs)):
+#        if inputs[i][0] == 'constant':
+#            parameters.append(np.full(n, inputs[i][1]))
+#        elif inputs[i][0] == 'normal':
+#            parameters.append(rng.normal(inputs[i][1], inputs[i][2], size=n))
+#        elif inputs[i][0] == 'poisson':
+#            parameters.append(rng.poisson(inputs[i][1], size=n))
+#        elif inputs[i][0] == 'empirical':
+#            parameters.append(rng.choice(inputs[i][1], size=n))
+#        elif inputs[i][0] == 'uniform':
+#                parameters.append(rng.uniform(inputs[i][1], inputs[i][2], size=n))
+#        else:
+#            raise ValueError(f"Unknown distribution: {inputs[i][0]}")
