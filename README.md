@@ -4,12 +4,11 @@
 This package lets you estimate uncertainties using Montecarlo simulation. It solves the problem of deriving monstrous expressions that are not easily derived by eye or brainpower. It allows you to estimate the uncertainties as long as you know from which distributions the parameters come from. Empirical distributions are also possible. Implemented with classes, so no if/else-shite ya hear me! 
 
 ## Installation
-Download repo and hyperfocus on dat src folder. 
-Place it wherever you like (except in the trash bruv). 
-Go navigate to that there folder where you done placed dat src and go dive into dat there folder. 
-Activate your Conda environment.
-Install using dat pip install -e.
-DONE.
+CLONE THIS: 
+
+git clone <https://github.com/gggwilliam/MandatoryProject.git>
+Then activate your conda environment and: cd MandatoryProject/src to that there src folder containing pyproject.toml GOAT file. Then do dat pip magic: pip install -e.
+DONE
 
 ## Main API
 Initialize distributions like 
