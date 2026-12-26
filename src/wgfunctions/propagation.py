@@ -1,6 +1,7 @@
 import numpy as np
 from collections.abc import Callable
 import inspect
+from wgfunctions.kinds import RandomInput
 
 #rng = np.random.default_rng(42)
 
