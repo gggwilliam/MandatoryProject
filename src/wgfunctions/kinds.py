@@ -2,6 +2,10 @@ import numpy as np
 from typing import Any # import a type hint that allows any kind of variable type
 from collections.abc import Callable
 
+#Pseudocode:"
+#Ill implement the classes as asked for constant, empirical and model.
+#ll make sure they alle sample randomly acording to their specific class
+
 class RandomInput: 
     def sample(self, rng: np.random.Generator) -> Any:
         """Basic class for representing random variables

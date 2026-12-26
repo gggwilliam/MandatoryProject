@@ -1,5 +1,9 @@
 #standards
 
+#Pseudocode: ill implement some of the standard 
+#distributions, uniform, poisson, and normal as asked. 
+#Ill make sure they sample correclty according to their type. 
+
 import numpy as np
 
 class Uniform:
