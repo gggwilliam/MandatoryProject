@@ -9,7 +9,7 @@ Place it wherever you like (except in the trash bruv).
 Go navigate to that there folder where you done placed dat src and go dive into dat there folder. 
 Activate your Conda environment.
 Install using dat pip install -e.
-DONE
+DONE.
 
 ## Main API
 Initialize distributions like 
@@ -17,14 +17,14 @@ U = Normal(5, 1) and sample from it by U.sample(rng)
 Then you can propagate the uncertainty by propagation(rng, [U], f, n)
 RandomInput is the base class. Every other class is implemented with the same blueprint, initialized with the proper values, and then sampled from. 
 It gots: 
-Constant - ein konstantes verdie
-Empirical - data from actual life
-Model - das Model
-Normal - Gau$$
-Poisson - most toxic distribution
-Uniform - most boring distribution
+Constant - ein konstantes verdie.
+Empirical - data from actual life.
+Model - das Model.
+Normal - Gau$$.
+Poisson - most toxic distribution.
+Uniform - most boring distribution.
 
-DONE
+DONE.
 
 
 ## Minimal Example
